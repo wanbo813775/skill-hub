@@ -15,6 +15,16 @@
 | `alibaba-java-guidelines` | 基于阿里巴巴 Java 开发手册编写、修改和审查 Java 代码、MySQL 设计与技术文档。 |
 | `study` | 用架构图认识项目，按功能沿调用链每次读一个文件。在学习项目中说“继续”可从本机进度接着读。 |
 
+## 一键安装阿里巴巴 Java 开发规范
+
+在装有 Bash、curl 和 Python 3 且能访问 GitHub 的 macOS 或 Linux 终端运行这一行，即可下载 Skill Hub 命令行工具，并为当前用户的 Codex 安装 `alibaba-java-guidelines`：
+
+```bash
+bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/skill-hub/main/scripts/install-cli.sh | bash && "$HOME/.local/bin/skill" install alibaba-java-guidelines --target codex'
+```
+
+安装后，在 Java 项目的 Codex 对话框发送 `$alibaba-java-guidelines 请按阿里巴巴开发规范审查当前代码`。
+
 ## 一键安装 study
 
 首次使用时，在 macOS 或 Linux 终端复制运行下面这一行。需要 Bash、curl、Python 3 和 GitHub 网络连接，可以在任意目录运行。
