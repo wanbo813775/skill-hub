@@ -10,7 +10,9 @@
 
 ## 按客户端安装
 
-选择你的客户端：[Codex](#codex-skill-按需安装) · [DeepSeek Harness](#deepseek-harness-按需安装) · [Claude Code](#claude-code-按需安装) · [网页版 ChatGPT](#网页版-chatgpt) · [首次安装实测](#首次安装实测)
+选择你的客户端：[Codex](#codex-skill-按需安装) · [DeepSeek Harness](#deepseek-harness-按需安装) · [Claude Code](#claude-code-按需安装) · [网页版 ChatGPT](#网页版-chatgpt)
+
+实测结果：[首次安装实测](#首次安装实测) · [实际调用与续读实测](#实际调用与续读实测)
 
 选一个 Skill，复制对应的一行命令到终端运行。两个都想用时，分别运行两条即可。每条命令都能在首次使用时直接运行，会自动下载 Skill Hub 工具并安装所选 Skill。
 
@@ -86,9 +88,21 @@ bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/sk
 | DeepSeek Harness | `~/.dsh/skills/` | 两个 Skill 均通过 | 两个 Skill 均通过 | [`457ae3c`](https://github.com/wanbo813775/skill-hub/tree/457ae3cfc46f76c0f433ea64444272d2bbe1b8d4) |
 | Claude Code | `~/.claude/skills/` | 两个 Skill 均通过 | 两个 Skill 均通过 | [`457ae3c`](https://github.com/wanbo813775/skill-hub/tree/457ae3cfc46f76c0f433ea64444272d2bbe1b8d4) |
 
-**验证范围为首次安装和文件完整性。** 每次均核对目标目录，并逐文件比对 SHA-256。阿里巴巴 Java 开发规范的 10 个文件、study 源码带读的 3 个文件均与对应仓库版本一致。客户端内的对话调用和跨对话续读需另行验证。
+**验证范围为首次安装和文件完整性。** 每次均核对目标目录，并逐文件比对 SHA-256。阿里巴巴 Java 开发规范的 10 个文件、study 源码带读的 3 个文件均与对应仓库版本一致。
 
 macOS 测试使用 26.5.2（Apple Silicon、Python 3.9.6）和独立临时用户目录。Linux 测试使用 Debian Bookworm 容器（Python 3.13.11）和全新普通用户。
+
+## 实际调用与续读实测
+
+**Codex 已验证：在同一项目开一个全新对话，只说“继续”，study 就能从调用链里的下一个文件接着讲。** 本轮在 macOS 上使用一个三文件 Java 示例项目测试。
+
+| 客户端 | 两个 Skill 的实际调用 | 新对话只说“继续” |
+|---|---|---|
+| Codex CLI | 两项通过。阿里巴巴规范读取了 Java 参考资料，指出 `new BigDecimal(0.9)` 会把浮点近似值带入金额计算；study 画出了调用链并逐个文件带读。 | 通过。从 `Main.java` 接着讲 `Quote.java`。 |
+| DeepSeek Harness | 加载器读到了两份 Skill 指令。发起对话时返回 `MISSING_CREDENTIAL`，两项任务均待配置模型凭据后验证。 | 待验证 |
+| Claude Code | 客户端识别了 `/alibaba-java-guidelines` 和 `/study`。分别调用时均返回 `Not logged in`，两项任务均待登录后验证。 | 待验证 |
+
+Codex 的实测调用链是 `Main.java#main → Quote.java#price → Discount.java#apply`。讲完第一份文件时，本机记录为已读 1/3。随后启动会话 ID 不同的新对话，唯一输入是 `继续`。Codex 读取该项目的进度，讲解第二份文件 `Quote.java#price`，并将进度更新为已读 2/3。
 
 ## 网页版 ChatGPT
 
