@@ -1,0 +1,14 @@
+name: study
+version: 1.0.0
+description: 开源项目结构、入口与功能调用链的交互式源码带读。
+author: Seven
+entrypoint: SKILL.md
+targets:
+  - codex
+  - claude-code
+  - deepseek-harness
+tags:
+  - 源码学习
+  - 架构图
+  - 调用链
+license: MIT
