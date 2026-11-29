@@ -8,16 +8,15 @@
 
 仓库里的 Skill 是可执行指令，安装前应像审查代码一样审查其 `SKILL.md`、脚本和引用资源。
 
-## 当前 Skills
+## Codex Skill 按需安装
 
-| 名称 | 用途 |
-|---|---|
-| `alibaba-java-guidelines` | 基于阿里巴巴 Java 开发手册编写、修改和审查 Java 代码、MySQL 设计与技术文档。 |
-| `study` | 用架构图认识项目，按功能沿调用链每次读一个文件。在学习项目中说“继续”可从本机进度接着读。 |
+选一个 Skill，复制对应的一行命令到终端运行。两个都想用时，分别运行两条即可。每条命令都能在首次使用时直接运行，会自动下载 Skill Hub 工具并安装所选 Skill。
 
-## 一键安装阿里巴巴 Java 开发规范
+适用环境：macOS 或 Linux，已安装 Bash、curl 和 Python 3，并能访问 GitHub。
 
-在装有 Bash、curl 和 Python 3 且能访问 GitHub 的 macOS 或 Linux 终端运行这一行，即可下载 Skill Hub 命令行工具，并为当前用户的 Codex 安装 `alibaba-java-guidelines`：
+### 一键安装阿里巴巴 Java 开发规范
+
+适合按阿里巴巴开发手册编写或审查 Java / Spring 代码、MySQL 设计和接口文档。
 
 ```bash
 bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/skill-hub/main/scripts/install-cli.sh | bash && "$HOME/.local/bin/skill" install alibaba-java-guidelines --target codex'
@@ -25,17 +24,15 @@ bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/sk
 
 安装后，在 Java 项目的 Codex 对话框发送 `$alibaba-java-guidelines 请按阿里巴巴开发规范审查当前代码`。
 
-## 一键安装 study
+### 一键安装 study
 
-首次使用时，在 macOS 或 Linux 终端复制运行下面这一行。需要 Bash、curl、Python 3 和 GitHub 网络连接，可以在任意目录运行。
+适合学习开源项目源码。先看架构图和入口，再按功能沿调用链逐个读文件。
 
 ```bash
 bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/skill-hub/main/scripts/install-cli.sh | bash && "$HOME/.local/bin/skill" install study --target codex'
 ```
 
-这条命令先安装 Skill Hub 命令行工具，再从 GitHub 下载 `study`，安装到当前用户的 `~/.agents/skills/study/`。
-
-安装后，用 Codex 打开想读的项目，在对话框发送 **用 $study 带我读这个项目**。它会先画架构图，再按功能沿调用链带你逐个读文件。
+安装后，用 Codex 打开想读的项目，在对话框发送 `用 $study 带我读这个项目`。
 
 首次带读会在学习项目根目录的 `AGENTS.md` 加入续读指引。以后在同一项目开新对话，发送 **继续** 即可接着读。进度按项目根目录的实际路径保存在本机，移动项目后会被识别为另一份项目。
 
