@@ -36,6 +36,17 @@ bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/sk
 
 首次带读会在学习项目根目录的 `AGENTS.md` 加入续读指引。以后在同一项目开新对话，发送 **继续** 即可接着读。进度按项目根目录的实际路径保存在本机，移动项目后会被识别为另一份项目。
 
+### 首次安装实测
+
+两个平台均分别原样运行了上面的两条命令。每次都从空白用户目录开始，无需预装 Skill Hub、克隆仓库或修改 `PATH`。每条命令都从 GitHub 下载了工具，并且只安装了所选 Skill。
+
+| 测试环境 | 阿里巴巴 Java 开发规范 | study 源码带读 |
+|---|---|---|
+| macOS 26.5.2（Apple Silicon，Python 3.9.6，独立临时用户目录） | 安装成功，10 个文件全部匹配 | 安装成功，3 个文件全部匹配 |
+| Linux（Debian Bookworm 容器，Python 3.13.11，全新普通用户） | 安装成功，10 个文件全部匹配 | 安装成功，3 个文件全部匹配 |
+
+文件核对范围为 `~/.agents/skills/<技能名>/` 下的全部文件，逐一比对 SHA-256，匹配[实测时的仓库版本 `0b11e81`](https://github.com/wanbo813775/skill-hub/tree/0b11e817598d019d0df7fdb083087451feea7719)。
+
 ## 仓库结构
 
 ```text
