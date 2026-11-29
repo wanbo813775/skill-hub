@@ -8,11 +8,15 @@
 
 仓库里的 Skill 是可执行指令，安装前应像审查代码一样审查其 `SKILL.md`、脚本和引用资源。
 
-## Codex Skill 按需安装
+## 按客户端安装
+
+选择你的客户端：[Codex](#codex-skill-按需安装) · [DeepSeek Harness](#deepseek-harness-按需安装) · [Claude Code](#claude-code-按需安装) · [网页版 ChatGPT](#网页版-chatgpt)
 
 选一个 Skill，复制对应的一行命令到终端运行。两个都想用时，分别运行两条即可。每条命令都能在首次使用时直接运行，会自动下载 Skill Hub 工具并安装所选 Skill。
 
 适用环境：macOS 或 Linux，已安装 Bash、curl 和 Python 3，并能访问 GitHub。
+
+## Codex Skill 按需安装
 
 ### 一键安装阿里巴巴 Java 开发规范
 
@@ -38,7 +42,7 @@ bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/sk
 
 ### 首次安装实测
 
-两个平台均分别原样运行了上面的两条命令。每次都从空白用户目录开始，无需预装 Skill Hub、克隆仓库或修改 `PATH`。每条命令都从 GitHub 下载了工具，并且只安装了所选 Skill。
+两个平台均分别原样运行了上面的两条 Codex 安装命令。每次都从空白用户目录开始，无需预装 Skill Hub、克隆仓库或修改 `PATH`。每条命令都从 GitHub 下载了工具，并且只安装了所选 Skill。
 
 | 测试环境 | 阿里巴巴 Java 开发规范 | study 源码带读 |
 |---|---|---|
@@ -46,6 +50,51 @@ bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/sk
 | Linux（Debian Bookworm 容器，Python 3.13.11，全新普通用户） | 安装成功，10 个文件全部匹配 | 安装成功，3 个文件全部匹配 |
 
 文件核对范围为 `~/.agents/skills/<技能名>/` 下的全部文件，逐一比对 SHA-256，匹配[实测时的仓库版本 `0b11e81`](https://github.com/wanbo813775/skill-hub/tree/0b11e817598d019d0df7fdb083087451feea7719)。
+
+## DeepSeek Harness 按需安装
+
+默认安装到 `~/.dsh/skills/`。如果配置了 `DSH_HOME`，则安装到该目录下的 `skills/`。[DeepSeek Harness 文件系统说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.zh.md)
+
+**阿里巴巴 Java 开发规范**
+
+```bash
+bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/skill-hub/main/scripts/install-cli.sh | bash && "$HOME/.local/bin/skill" install alibaba-java-guidelines --target deepseek'
+```
+
+**study 源码带读**
+
+```bash
+bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/skill-hub/main/scripts/install-cli.sh | bash && "$HOME/.local/bin/skill" install study --target deepseek'
+```
+
+在 Harness 中打开项目，发送 `用 alibaba-java-guidelines 审查当前 Java 代码` 或 `用 study 带我读这个项目`。
+
+## Claude Code 按需安装
+
+以下命令安装到 `~/.claude/skills/`，供本机 Claude Code 使用。[Claude Code Skills 文档](https://code.claude.com/docs/en/skills)
+
+**阿里巴巴 Java 开发规范**
+
+```bash
+bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/skill-hub/main/scripts/install-cli.sh | bash && "$HOME/.local/bin/skill" install alibaba-java-guidelines --target claude'
+```
+
+**study 源码带读**
+
+```bash
+bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/skill-hub/main/scripts/install-cli.sh | bash && "$HOME/.local/bin/skill" install study --target claude'
+```
+
+在项目的 Claude Code 对话中输入 `/alibaba-java-guidelines 审查当前 Java 代码` 或 `/study 带我读这个项目`。下次可用 `/study 继续` 显式恢复进度。
+
+## 网页版 ChatGPT
+
+支持自定义 Skill 的工作区可在侧栏打开 **Plugins → Skills → Add → Upload from your computer**。在 GitHub 选择 **Code → Download ZIP**，解压后取出所需的单个 Skill，按上传界面的要求提交。该入口面向符合条件的 Business、Enterprise、Healthcare 和 Edu 用户，取决于工作区设置。具体资格与上传步骤见 [OpenAI 官方说明](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)。
+
+- **阿里巴巴 Java 开发规范**：使用 `skills/alibaba-java-guidelines/`，保留 `SKILL.md` 和 `references/`。在对话里提供要审查的代码，再说“按阿里巴巴 Java 开发规范审查这段代码”。
+- **study 源码带读**：使用 `skills/study/`，保留 `SKILL.md` 和 `scripts/`。再提供要学习的项目源码，说“先画项目结构图，再带我逐个文件读”。如果账号没有 Skill 上传入口，也可以在普通对话里附上 `SKILL.md` 和相关源码，请 ChatGPT 按这份说明讲解。
+
+**study 的跨对话续读条件**：本地版用 Python 运行 `scripts/progress.py`，把进度按项目根目录的实际路径保存在本机。单说“继续”还需要客户端加载学习项目的 `AGENTS.md` 指引。换电脑或移动项目目录会中断这条关联。普通网页对话无法直接读取这份本机记录；在网页上学习时，可以在结束前请它列出“项目版本、当前功能、已读文件、下一文件”，下次把这份进度摘要和对应源码一起交给新对话。
 
 ## 仓库结构
 
