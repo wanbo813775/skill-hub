@@ -10,7 +10,7 @@
 
 ## 按客户端安装
 
-选择你的客户端：[Codex](#codex-skill-按需安装) · [DeepSeek Harness](#deepseek-harness-按需安装) · [Claude Code](#claude-code-按需安装) · [网页版 ChatGPT](#网页版-chatgpt)
+选择你的客户端：[Codex](#codex-skill-按需安装) · [DeepSeek Harness](#deepseek-harness-按需安装) · [Claude Code](#claude-code-按需安装) · [网页版 ChatGPT](#网页版-chatgpt) · [首次安装实测](#首次安装实测)
 
 选一个 Skill，复制对应的一行命令到终端运行。两个都想用时，分别运行两条即可。每条命令都能在首次使用时直接运行，会自动下载 Skill Hub 工具并安装所选 Skill。
 
@@ -39,17 +39,6 @@ bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/sk
 安装后，用 Codex 打开想读的项目，在对话框发送 `用 $study 带我读这个项目`。
 
 首次带读会在学习项目根目录的 `AGENTS.md` 加入续读指引。以后在同一项目开新对话，发送 **继续** 即可接着读。进度按项目根目录的实际路径保存在本机，移动项目后会被识别为另一份项目。
-
-### 首次安装实测
-
-两个平台均分别原样运行了上面的两条 Codex 安装命令。每次都从空白用户目录开始，无需预装 Skill Hub、克隆仓库或修改 `PATH`。每条命令都从 GitHub 下载了工具，并且只安装了所选 Skill。
-
-| 测试环境 | 阿里巴巴 Java 开发规范 | study 源码带读 |
-|---|---|---|
-| macOS 26.5.2（Apple Silicon，Python 3.9.6，独立临时用户目录） | 安装成功，10 个文件全部匹配 | 安装成功，3 个文件全部匹配 |
-| Linux（Debian Bookworm 容器，Python 3.13.11，全新普通用户） | 安装成功，10 个文件全部匹配 | 安装成功，3 个文件全部匹配 |
-
-文件核对范围为 `~/.agents/skills/<技能名>/` 下的全部文件，逐一比对 SHA-256，匹配[实测时的仓库版本 `0b11e81`](https://github.com/wanbo813775/skill-hub/tree/0b11e817598d019d0df7fdb083087451feea7719)。
 
 ## DeepSeek Harness 按需安装
 
@@ -86,6 +75,20 @@ bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/wanbo813775/sk
 ```
 
 在项目的 Claude Code 对话中输入 `/alibaba-java-guidelines 审查当前 Java 代码` 或 `/study 带我读这个项目`。下次可用 `/study 继续` 显式恢复进度。
+
+## 首次安装实测
+
+三个客户端的两条一键安装命令均在 macOS 和 Linux 上分别运行过，**12 次首次安装全部通过**。每次都从空白用户目录原样运行一条命令，自动下载 Skill Hub，并仅将所选 Skill 安装到对应客户端目录。
+
+| 客户端 | 实测安装目录 | macOS | Linux | 实测仓库版本 |
+|---|---|---|---|---|
+| Codex | `~/.agents/skills/` | 两个 Skill 均通过 | 两个 Skill 均通过 | [`0b11e81`](https://github.com/wanbo813775/skill-hub/tree/0b11e817598d019d0df7fdb083087451feea7719) |
+| DeepSeek Harness | `~/.dsh/skills/` | 两个 Skill 均通过 | 两个 Skill 均通过 | [`457ae3c`](https://github.com/wanbo813775/skill-hub/tree/457ae3cfc46f76c0f433ea64444272d2bbe1b8d4) |
+| Claude Code | `~/.claude/skills/` | 两个 Skill 均通过 | 两个 Skill 均通过 | [`457ae3c`](https://github.com/wanbo813775/skill-hub/tree/457ae3cfc46f76c0f433ea64444272d2bbe1b8d4) |
+
+**验证范围为首次安装和文件完整性。** 每次均核对目标目录，并逐文件比对 SHA-256。阿里巴巴 Java 开发规范的 10 个文件、study 源码带读的 3 个文件均与对应仓库版本一致。客户端内的对话调用和跨对话续读需另行验证。
+
+macOS 测试使用 26.5.2（Apple Silicon、Python 3.9.6）和独立临时用户目录。Linux 测试使用 Debian Bookworm 容器（Python 3.13.11）和全新普通用户。
 
 ## 网页版 ChatGPT
 
